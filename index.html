@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="./src/assets/images/hydac_logo.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hidac Services - Laudos</title>
+    <link rel="stylesheet" href="./src/assets/css/main.css">
+  </head>
+  <body>
+    
+    <header class="header">
+        <div class="logo"><img src="./src/assets/images/hydac_logo.svg" type="image/svg+xml" alt="Hydac Logo">Services CENTER</div>
+            <h3>Sistema de Laudos de Peritagem</h3>
+        <div>
+            <button class="icon-btn" title="Perfil do usuário" aria-label="Perfil do usuário">
+                <span class="icon" data-icon="user"></span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+       <!-- teste -->
+    <button class="icon-btn with-icon" title="Enviar para PDF">
+        <span class="icon icon-badged" data-icon="file-text"></span>
+        Enviar para PDF
+    </button>
+
+    </main>
+
+   <footer class="footer no-print">
+    <div class="footer-rights">
+        &copy; Hydac Services. Todos os direitos reservados.
+    </div>
+
+    <div class="footer-credits">
+        Developed by <b>Hub 42</b><br>
+        Design by <b>CRZ</b>
+    </div>
+</footer>
+    <script type="module">
+  // cache simples em memória p/ evitar re-fetchs do mesmo SVG
+  const __iconCache = new Map();
+
+  async function loadIcon(name) {
+    if (__iconCache.has(name)) return __iconCache.get(name);
+    const resp = await fetch(`/icons/${name}.svg`);
+    if (!resp.ok) throw new Error(`Icon not found: ${name}`);
+    const svg = await resp.text();
+    __iconCache.set(name, svg);
+    return svg;
+  }
+
+  export async function mountIcons(root = document) {
+    const nodes = root.querySelectorAll('[data-icon]');
+    await Promise.all([...nodes].map(async (el) => {
+      const name = el.getAttribute('data-icon');
+      try {
+        const svg = await loadIcon(name);
+        el.innerHTML = svg;
+      } catch (e) {
+        console.warn('[icons]', e.message);
+      }
+    }));
+  }
+
+  document.addEventListener('DOMContentLoaded', () => mountIcons());
+</script>
+  </body>
+</html>
